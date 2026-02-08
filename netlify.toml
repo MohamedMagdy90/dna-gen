@@ -1,0 +1,35 @@
+[images]
+  remote_images = ["https://source.unsplash.com/.*", "https://images.unsplash.com/.*", "https://ext.same-assets.com/.*", "https://ugc.same-assets.com/.*"]
+
+[build]
+  command = "bun run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NEXT_PUBLIC_SUPABASE_URL = "https://odufmmtveqwnizcfcmcr.supabase.co"
+  NEXT_PUBLIC_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9kdWZtbXR2ZXF3bml6Y2ZjbWNyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ2MTQwOTgsImV4cCI6MjA4MDE5MDA5OH0.mpAJRBI0JHQY94wZJYll1OqSiSnc47maronrM8SUZYE"
+  APOLLO_API_KEY = "EcjJwMYKEqkfF-R3lY_aKw"
+  JWT_SECRET = "f1598895e8eba4594597774aeee504a4b536da7b2ea1d0f058b20defabf3bd88"
+  NEXT_PUBLIC_SITE_URL = "https://same-iujm9fleqdq-latest.netlify.app"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[dev]
+  command = "bun run dev"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

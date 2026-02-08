@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Base Colors - Light Mode */
+    --background: 220 14% 96%;          /* #F1F3F7 - Page background */
+    --foreground: 240 10% 3.9%;         /* #0A0A0B - Primary text */
+
+    /* Card Colors */
+    --card: 0 0% 100%;                  /* #FFFFFF - Card background */
+    --card-foreground: 240 10% 3.9%;   /* #0A0A0B - Card text */
+    --card-gradient-from: 0 0% 99%;     /* #FCFCFC */
+    --card-gradient-to: 220 14% 97%;    /* #F4F6F8 */
+
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+
+    /* Interactive Colors */
+    --primary: 240 5.9% 10%;            /* #18181B - Primary buttons */
+    --primary-foreground: 0 0% 98%;     /* #FAFAFA */
+
+    --secondary: 220 14% 94%;           /* #ECEEF2 - Secondary buttons */
+    --secondary-foreground: 240 5.9% 10%;
+
+    --muted: 220 14% 94%;               /* #ECEEF2 - Muted backgrounds */
+    --muted-foreground: 240 3.8% 46.1%; /* #71717A - Muted text */
+
+    --accent: 220 14% 94%;              /* #ECEEF2 - Hover states */
+    --accent-foreground: 240 5.9% 10%;
+
+    --destructive: 0 84.2% 60.2%;       /* #EF4444 - Delete/Error */
+    --destructive-foreground: 0 0% 98%;
+
+    /* Border & Input */
+    --border: 220 13% 91%;              /* #E4E6EB */
+    --input: 220 13% 91%;               /* #E4E6EB */
+    --ring: 240 5.9% 10%;               /* Focus ring */
+
+    /* Radius */
+    --radius: 0.5rem;                   /* 8px - Standard border radius */
+
+    /* Chart colors */
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+  }
+
+  .dark {
+    /* Base Colors - Dark Mode */
+    --background: 240 10% 3.9%;         /* #0A0A0B */
+    --foreground: 0 0% 98%;             /* #FAFAFA */
+
+    /* Card Colors */
+    --card: 240 6% 10%;                 /* #18181B */
+    --card-foreground: 0 0% 98%;
+    --card-gradient-from: 0 0% 10.2%;   /* #1A1A1A */
+    --card-gradient-to: 0 0% 11.8%;     /* #1E1E1E */
+
+    /* Popover */
+    --popover: 240 6% 10%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Interactive Colors */
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+
+    --secondary: 240 3.7% 15.9%;        /* #27272A */
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;   /* #A1A1AA */
+
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62.8% 30.6%;       /* #991B1B */
+    --destructive-foreground: 0 0% 98%;
+
+    /* Border & Input */
+    --border: 240 3.7% 25%;             /* #3F3F46 */
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+
+    /* Chart colors */
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  /* Ensure minimum 16px font on mobile inputs to prevent zoom */
+  @media (max-width: 640px) {
+    input, textarea, select {
+      font-size: 16px;
+    }
+  }
+}
+
+/* Scrollbar styling */
+.scrollable-content::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.scrollable-content::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 4px;
+}
+
+.scrollable-content::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Number input without spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* DNA Intelligence gradient animation */
+@keyframes glowMove {
+  0% {
+    background-position: 200% 0;
+  }
+  50% {
+    background-position: -100% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Animated Gradient Border for DNA Intelligence Button */
+.ai-button-wrapper {
+  position: relative;
+  display: inline-flex;
+  padding: 1px;
+  border-radius: 0.5rem;
+  background: linear-gradient(
+    90deg,
+    #2a62f4 0%,    /* DNA Blue */
+    #00804a 25%,   /* DNA Green */
+    #ffcc1a 50%,   /* DNA Yellow */
+    #00804a 75%,   /* DNA Green */
+    #2a62f4 100%   /* DNA Blue */
+  );
+  background-size: 200% 100%;
+  animation: gradient-shift 4s linear infinite;
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.ai-button-inner {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: hsl(var(--background));
+  border: none;
+  transition: background-color 0.2s;
+  font-weight: 500;
+  border-radius: calc(0.5rem - 1px);
+}
+
+.ai-button-inner:hover:not(:disabled) {
+  background: hsl(var(--background) / 0.9);
+}
+
+/* Disabled state */
+.ai-button-wrapper:has(.ai-button-inner:disabled) {
+  opacity: 0.6;
+}
+
+.ai-button-inner:disabled {
+  background: hsl(var(--background)) !important;
+  cursor: not-allowed;
+}
